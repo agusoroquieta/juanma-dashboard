@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Compradores — Juanma Huss / Evolvere Rehab</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f0f0f;
+            color: #e8eaed;
+            padding: 30px;
+            line-height: 1.5;
+        }
+
+        
+        .profile-card {
+            background: #1a1a1a;
+            border-radius: 16px;
+            padding: 24px 32px;
+            margin-bottom: 40px;
+            border: 1px solid #333;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid #ff6b9d;
+            object-fit: cover;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-username {
+            font-size: 24px;
+            font-weight: 600;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .verified-badge {
+            width: 20px;
+            height: 20px;
+            background: #00d9ff;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .profile-title {
+            color: #888;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 24px;
+            margin-top: 12px;
+        }
+
+        .profile-stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .profile-stat-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .profile-stat-label {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .profile-bio {
+            margin-top: 16px;
+            font-size: 14px;
+            color: #e8eaed;
+            line-height: 1.5;
+        }
+
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #333;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #00d9ff;
+            margin-bottom: 8px;
+        }
+
+        .header .subtitle {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #1a1a1a, #222);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #333;
+        }
+
+        .card .number {
+            font-size: 36px;
+            font-weight: 700;
+            color: #00d9ff;
+        }
+
+        .card .label {
+            color: #888;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .card.highlight {
+            background: linear-gradient(135deg, #00d9ff22, #00d9ff11);
+            border-color: #00d9ff44;
+        }
+
+        .card.compro .number { color: #6bcb77; }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section h2 {
+            font-size: 18px;
+            color: #00d9ff;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .source-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .source-card {
+            background: #1a1a1a;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border-left: 4px solid;
+        }
+
+        .source-card.ads { border-color: #ff6b6b; }
+        .source-card.stories { border-color: #ffd93d; }
+        .source-card.posts { border-color: #6bcb77; }
+        .source-card.dm { border-color: #4d96ff; }
+
+        .source-card .count {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .source-card.ads .count { color: #ff6b6b; }
+        .source-card.stories .count { color: #ffd93d; }
+        .source-card.posts .count { color: #6bcb77; }
+        .source-card.dm .count { color: #4d96ff; }
+
+        .source-card .name {
+            color: #888;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .content-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .content-table th {
+            text-align: left;
+            padding: 10px 12px;
+            background: #1a1a1a;
+            color: #00d9ff;
+            font-weight: 600;
+            border-bottom: 2px solid #00d9ff33;
+            font-size: 11px;
+        }
+
+        .content-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #222;
+            vertical-align: middle;
+        }
+
+        .content-table tr:hover {
+            background: #ffffff08;
+        }
+
+        .source-badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .source-badge.ad { background: #ff6b6b33; color: #ff6b6b; }
+        .source-badge.story { background: #ffd93d33; color: #ffd93d; }
+        .source-badge.post { background: #6bcb7733; color: #6bcb77; }
+        .source-badge.dm { background: #4d96ff33; color: #4d96ff; }
+
+        .ad-id {
+            font-size: 9px;
+            color: #666;
+            font-family: monospace;
+        }
+
+        .expired {
+            font-size: 9px;
+            color: #666;
+            font-style: italic;
+        }
+
+        .content-link, .ninjo-link {
+            color: #00d9ff;
+            text-decoration: none;
+            font-size: 11px;
+        }
+
+        .content-link:hover, .ninjo-link:hover {
+            text-decoration: underline;
+        }
+
+        .username {
+            color: #666;
+            font-size: 11px;
+        }
+
+        .days-badge {
+            background: #00d9ff22;
+            color: #00d9ff;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .purchase-yes {
+            background: #6bcb7733;
+            color: #6bcb77;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 9px;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+
+        .insight-box {
+            background: linear-gradient(135deg, #00d9ff11, #00d9ff05);
+            border-left: 3px solid #00d9ff;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .topic-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .topic-pill {
+            background: #222;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .topic-pill .count {
+            background: #00d9ff;
+            color: #000;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 11px;
+        }
+
+        .top-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .top-content-card {
+            background: #1a1a1a;
+            border-radius: 10px;
+            padding: 15px;
+            border: 1px solid #333;
+        }
+
+        .top-content-card .rank {
+            font-size: 24px;
+            font-weight: 700;
+            color: #00d9ff;
+        }
+
+        .top-content-card .title {
+            font-size: 14px;
+            margin: 8px 0;
+            color: #fff;
+        }
+
+        .top-content-card .buyers {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .insight-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .insight-card {
+            background: #1a1a1a;
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 4px solid #00d9ff;
+        }
+
+        .insight-card h3 {
+            color: #00d9ff;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .insight-card p {
+            color: #aaa;
+            font-size: 13px;
+        }
+
+        .insight-card .action {
+            background: #00d9ff22;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 12px;
+            font-size: 12px;
+            color: #00d9ff;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #555;
+            font-size: 12px;
+        }
+
+        .footer .brand {
+            color: #00d9ff;
+            font-weight: 700;
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Profile Header -->
+    
+    <div class="profile-card">
+        <div class="profile-info">
+            <div class="profile-username">
+                lic.juanmahuss
+                <span class="verified-badge">✓</span>
+            </div>
+            <div class="profile-title">Juanma Huss | Kinesiólogo Especialista en Biomecánica</div>
+            <div class="profile-stats">
+                <div class="profile-stat">
+                    <span class="profile-stat-value">594</span>
+                    <span class="profile-stat-label">publicaciones</span>
+                </div>
+                <div class="profile-stat">
+                    <span class="profile-stat-value">136 mil</span>
+                    <span class="profile-stat-label">seguidores</span>
+                </div>
+                <div class="profile-stat">
+                    <span class="profile-stat-value">797</span>
+                    <span class="profile-stat-label">seguidos</span>
+                </div>
+            </div>
+            <div class="profile-bio">
+                💪 Te entreno para curar tus lesiones y dolores<br>
+                👉 Volvé a hacer deporte sin miedo a lesionarte
+            </div>
+        </div>
+    </div>
+
+
+    <div class="header">
+        <h1>Dashboard de Compradores</h1>
+        <div class="subtitle">Juanma Huss / Evolvere Rehab — Ene 2026 - Abr 2026</div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="summary-cards">
+        <div class="card highlight">
+            <div class="number">25</div>
+            <div class="label">Compradores</div>
+        </div>
+        <div class="card compro">
+            <div class="number">14</div>
+            <div class="label">Con DM en Ninjō</div>
+        </div>
+        <div class="card">
+            <div class="number">49d</div>
+            <div class="label">Promedio Conversión</div>
+        </div>
+        <div class="card">
+            <div class="number">2d</div>
+            <div class="label">Más Rápido</div>
+        </div>
+        <div class="card">
+            <div class="number">56%</div>
+            <div class="label">Atribución Ninjō</div>
+        </div>
+    </div>
+
+    <!-- Source Distribution -->
+    <div class="section">
+        <h2>📊 Distribución por Fuente</h2>
+        <div class="source-grid">
+            <div class="source-card ads">
+                <div class="count">5</div>
+                <div class="name">META ADS</div>
+            </div>
+            <div class="source-card stories">
+                <div class="count">8</div>
+                <div class="name">STORIES</div>
+            </div>
+            <div class="source-card posts">
+                <div class="count">8</div>
+                <div class="name">POSTS</div>
+            </div>
+            <div class="source-card dm">
+                <div class="count">9</div>
+                <div class="name">DM DIRECTO</div>
+            </div>
+        </div>
+
+        <div class="insight-box">
+            <strong style="color: #ffd93d;">💡 Insight:</strong> Stories + Posts representan el <strong>53%</strong> de los leads — el contenido orgánico supera a los ads.
+        </div>
+    </div>
+
+    <!-- Top Content -->
+    <div class="section">
+        <h2>🏆 Contenido que Más Convierte</h2>
+        <div class="top-content">
+            <div class="top-content-card" style="border-left: 4px solid #ff6b6b;">
+                <div class="rank">#1</div>
+                <div class="title">AD Hernia de Disco</div>
+                <div class="buyers"><strong>4 leads</strong> — Keyword: "HERNIA"</div>
+                <p style="color: #666; font-size: 10px; margin-top: 8px;">ID: 120233758870610013</p>
+            </div>
+            <div class="top-content-card" style="border-left: 4px solid #ffd93d;">
+                <div class="rank">#2</div>
+                <div class="title">Stories de Pelvis</div>
+                <div class="buyers"><strong>4 leads</strong> — Topic: Ciática</div>
+            </div>
+            <div class="top-content-card" style="border-left: 4px solid #6bcb77;">
+                <div class="rank">#3</div>
+                <div class="title">Posts Anatomía</div>
+                <div class="buyers"><strong>7 leads</strong> — Romboides, Escapulas, Aquiles</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Topics -->
+    <div class="section">
+        <h2>🎯 Temas que Atraen Leads</h2>
+        <div class="topic-pills">
+            <div class="topic-pill"><span class="count">6</span> Programa</div>
+            <div class="topic-pill"><span class="count">4</span> Hernia</div>
+            <div class="topic-pill"><span class="count">4</span> Pelvis</div>
+            <div class="topic-pill"><span class="count">3</span> Romboides</div>
+            <div class="topic-pill"><span class="count">2</span> Escapulas</div>
+            <div class="topic-pill"><span class="count">2</span> Alimentación</div>
+            <div class="topic-pill"><span class="count">2</span> Dormir</div>
+            <div class="topic-pill"><span class="count">2</span> Pain</div>
+        </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="section">
+        <h2>📅 Timeline de Compradores</h2>
+        <table class="content-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Comprador</th>
+                    <th>Fecha DM</th>
+                    <th>Fecha Compra</th>
+                    <th>Días</th>
+                    <th>Keyword</th>
+                    <th>Contenido</th>
+                    <th>Conversación</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td><strong>Emilia Danjelic</strong></td>
+                    <td><span style="color: #666;">sin DM</span></td>
+                    <td>09 Ene <span class="purchase-yes">COMPRÓ</span></td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td><strong>Diego Rodriguez</strong><br><span class="username">@diegorodriguez1980</span></td>
+                    <td>01 Mar</td>
+                    <td>30 Ene <span class="purchase-yes">COMPRÓ</span></td>
+                    <td><span style="color: #888; font-size: 10px;">pre-DM</span></td>
+                    <td><span class="source-badge dm">Programa</span></td>
+                    <td>—</td>
+                    <td><a class="ninjo-link" href="https://app.ninjo.ai/studio/cmej6xudg000eoekka64cbmoi/messages/019ca95b-db47-72b8-aae3-c0b91ceae251/contact-info" target="_blank">Abrir →</a></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td><strong>Nadia Pavlik</strong><br><span class="username">@nadia.bps</span></td>
+                    <td>04 Jun '25</td>
+                    <td>04 Feb <span class="purchase-yes">COMPRÓ</span></td>
+                    <td><span class="days-badge">245d</span></td>
+                    <td><span class="source-badge dm">Info</span></td>
+                    <td>—</td>
+                    <td><a class="ninjo-link" href="https://app.ninjo.ai/studio/cmej6xudg000eoekka64cbmoi/messages/01995000-68d2-75be-80f8-a1fa6ac70ab9/contact-info" target="_blank">Abrir →</a></td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td><strong>Pedro Jorge Romero</strong><br><span class="username">@pedro.romero25</span></td>
+                    <td>28 Ene</td>
+                    <td>04 Feb <span class="purchase-yes">COMPRÓ</span></td>
+                    <td><span class="days-badge">7d</span></td>
+                    <td><span class="source-badge dm">Programa</span></td>
+                    <td><span style="color: #888; font-size: 10px;">Meta Ad</span></td>
+                    <td><a class="ninjo-link" href="https://app.ninjo.ai/studio/cmej6xudg000eoekka64cbmoi/messages/019c04b3-16e7-7741-8ee3-8adc043dcea9/contact-info" target="_blank">Abrir →</a></td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td><strong>Giuliana Rebello</strong><br><span class="username">@giulirebello</span></td>
+                    <td>02 Feb</td>
+                    <td>05 Feb <span class="purchase-yes">COMPRÓ</span></td>
+                    <td><span class="days-badge">3d</span></td>
+                    <td><span class="source-badge dm">Programa</span></td>
+                    <td>—</td>
+                    <td><a class="ninjo-link" href="https://app.ninjo.ai/studio/cmej6xudg000eoekka64cbmoi/messages/019c1bcd-dd12-7741-9b26-614f5905f0ac/contact-info" target="_blank">Abrir →</a></td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td><strong>Julian Makar</strong></td>
+                    <td><span style="color: #666;">sin DM</span></td>
+                    <td>05 Feb <span class="purchase-yes">COMPRÓ</span></td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td><strong>Jessica Rolle</strong><br><span class="username">@jesirolle</span></td>
+                    <td>27 Nov '25</td>
+                    <td>06 Feb <span class="purchase-yes">COMPRÓ</span></td>
+                    <td><span class="days-badge">71d</span></td>
+                    <td><span class="source-badge dm">DM</span></td>
+                    <td>—</td>
+                    <td><a class="ninjo-link" href="https://app.ninjo.ai/studio/cmej6xudg000eoekka64cbmoi/messages/019ac633-d8a0-70d6-add7-039da42a5e7d/contact-info" target="_blank">Abrir →</a></td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td><strong>Ezequiel Dandrea</strong><br><span class="username">@dandrea.ezequiel</span></td>
+                    <td>03 Feb</td>
+                    <td>12 Feb <span class="purchase-yes">COMPRÓ</span></td>
+                    <td><span class="days-badge">9d</span></td>
+                    <td><span class="source-badge post">Hernia</span></td>
+                    <td><span class="source-badge post">Comment</span></td>
+                    <td><a class="ninjo-link" href="https://app.ninjo.ai/studio/cmej6xudg000eoekka64cbmoi/messages/019c2337-a61d-722a-9640-f019770f6706/contact-info" target="_blank">Abrir →</a></td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td><strong>Alan Lazo</strong></td>
+                    <td><span style="color: #666;">sin DM</span></td>
+                    <td>13 Feb <span class="purchase-yes">COMPRÓ</span></td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td><strong>Maximiliano Guajardo</strong><br><span class="username">@guajardomaximiliano</span></td>
+                    <td>12 Ene</td>
+                    <td>19 Feb <span class="purchase-yes">COMPRÓ</span></td>
+                    <td><span class="days-badge">38d</span></td>
+                    <td><span class="source-badge dm">DM</span></td>
+                    <td>—</td>
+                    <td><a class="ninjo-link" href="https://app.ninjo.ai/studio/cmej6xudg000eoekka64cbmoi/messages/019bb38a-61b7-7018-a49d-813bc054cd7a/contact-info" target="_blank">Abrir →</a></td>
+                </tr>
+                <tr>
+                    <td>11</td>
+                    <td><strong>Magali Gonzales</strong><br><span class="username">@gonzalezmagali__</span></td>
+                    <td>08 Ene</td>
+                    <td>26 Feb <span class="purchase-yes">COMPRÓ</span></td>
+                    <td><span class="days-badge">49d</span></td>
+                    <td><span class="source-badge dm">DM</span></td>
+                    <td>—</td>
+                    <td><a class="ninjo-link" href="https://app.ninjo.ai/studio/cmej6xudg000eoekka64cbmoi/messages/019b9b66-c2a9-7620-9211-358933f4b9d2/contact-info" target="_blank">Abrir →</a></td>
+                </tr>
+                <tr>
+                    <td>12</td>
+                    <td><strong>Constanza María Laciar</strong><br><span class="username">@constanzamarialaciar</span></td>
+                    <td>12 Ene '25</td>
+                    <td>02 Mar <span class="purchase-yes">COMPRÓ</span></td>
+                    <td><span class="days-badge">414d</span></td>
+                    <td><span class="source-badge dm">Pain</span></td>
+                    <td>—</td>
+                    <td><a class="ninjo-link" href="https://app.ninjo.ai/studio/cmej6xudg000eoekka64cbmoi/messages/019a7467-b8f4-75e9-a181-a86ae3bc90d1/contact-info" target="_blank">Abrir →</a></td>
+                </tr>
+                <tr>
+                    <td>13</td>
+                    <td><strong>Adrian Almircar</strong></td>
+                    <td><span style="color: #666;">sin DM</span></td>
+                    <td>03 Mar <span class="purchase-yes">COMPRÓ</span></td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>14</td>
+                    <td><strong>Maximiliano Vera</strong><br><span class="username">@maximiliano.viera</span></td>
+                    <td>21 Ene</td>
+                    <td>03 Mar <span class="purchase-yes">COMPRÓ</span></td>
+                    <td><span class="days-badge">41d</span></td>
+                    <td><span class="source-badge dm">Manguito</span></td>
+                    <td><a class="content-link" href="https://www.instagram.com/p/DVBSka8jsEk/" target="_blank">Manguito Reel →</a></td>
+                    <td><a class="ninjo-link" href="https://app.ninjo.ai/studio/cmej6xudg000eoekka64cbmoi/messages/019be1cd-8d0e-70ae-b057-72534c0a6a0f/contact-info" target="_blank">Abrir →</a></td>
+                </tr>
+                <tr>
+                    <td>15</td>
+                    <td><strong>Federico Rios</strong></td>
+                    <td><span style="color: #666;">sin DM</span></td>
+                    <td>05 Mar <span class="purchase-yes">COMPRÓ</span></td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>16</td>
+                    <td><strong>Pilar Gallo</strong></td>
+                    <td><span style="color: #666;">sin DM</span></td>
+                    <td>12 Mar <span class="purchase-yes">COMPRÓ</span></td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>17</td>
+                    <td><strong>Candela Varrese</strong></td>
+                    <td><span style="color: #666;">sin DM</span></td>
+                    <td>13 Mar <span class="purchase-yes">COMPRÓ</span></td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>18</td>
+                    <td><strong>Tomas Parera</strong></td>
+                    <td><span style="color: #666;">sin DM</span></td>
+                    <td>13 Mar <span class="purchase-yes">COMPRÓ</span></td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>19</td>
+                    <td><strong>Cintia Picech</strong></td>
+                    <td><span style="color: #666;">sin DM</span></td>
+                    <td>13 Mar <span class="purchase-yes">COMPRÓ</span></td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>20</td>
+                    <td><strong>Laura Licari</strong><br><span class="username">@lau.licari</span></td>
+                    <td>09 Mar</td>
+                    <td>17 Mar <span class="purchase-yes">COMPRÓ</span></td>
+                    <td><span class="days-badge">8d</span></td>
+                    <td><span class="source-badge dm">DM</span></td>
+                    <td>—</td>
+                    <td><a class="ninjo-link" href="https://app.ninjo.ai/studio/cmej6xudg000eoekka64cbmoi/messages/019cd267-d886-758b-b86b-aa20e4993ab0/contact-info" target="_blank">Abrir →</a></td>
+                </tr>
+                <tr>
+                    <td>21</td>
+                    <td><strong>Santiago Weilenmann</strong><br><span class="username">@santiaw87</span></td>
+                    <td>28 Feb</td>
+                    <td>17 Mar <span class="purchase-yes">COMPRÓ</span></td>
+                    <td><span class="days-badge">17d</span></td>
+                    <td><span class="source-badge dm">Pelvis</span></td>
+                    <td><span style="color: #888; font-size: 10px;">Story (exp.)</span></td>
+                    <td><a class="ninjo-link" href="https://app.ninjo.ai/studio/cmej6xudg000eoekka64cbmoi/messages/019ca593-6e48-71b1-81ba-347870250662/contact-info" target="_blank">Abrir →</a></td>
+                </tr>
+                <tr>
+                    <td>22</td>
+                    <td><strong>Valentin Fassino</strong><br><span class="username">@valentinfassino</span></td>
+                    <td>15 Oct '25</td>
+                    <td>24 Mar <span class="purchase-yes">COMPRÓ</span></td>
+                    <td><span class="days-badge">160d</span></td>
+                    <td><span class="source-badge dm">Auditoría</span></td>
+                    <td><span style="color: #888; font-size: 10px;">Story (exp.)</span></td>
+                    <td><a class="ninjo-link" href="https://app.ninjo.ai/studio/cmej6xudg000eoekka64cbmoi/messages/0199e5eb-4213-7669-a2f6-9ae61f45adef/contact-info" target="_blank">Abrir →</a></td>
+                </tr>
+                <tr>
+                    <td>23</td>
+                    <td><strong>Estefania Corvaro</strong><br><span class="username">@toffy84</span></td>
+                    <td>22 Mar</td>
+                    <td>24 Mar <span class="purchase-yes">COMPRÓ</span></td>
+                    <td><span class="days-badge">2d</span></td>
+                    <td><span class="source-badge post">Programa</span></td>
+                    <td><span class="source-badge post">Comment</span></td>
+                    <td><a class="ninjo-link" href="https://app.ninjo.ai/studio/cmej6xudg000eoekka64cbmoi/messages/019d15d6-264d-757f-b1dd-6a965bf596a0/contact-info" target="_blank">Abrir →</a></td>
+                </tr>
+                <tr>
+                    <td>24</td>
+                    <td><strong>Luciano Fernandez</strong><br><span class="username">@luchin.z</span></td>
+                    <td>29 Dic '25</td>
+                    <td>01 Abr <span class="purchase-yes">COMPRÓ</span></td>
+                    <td><span class="days-badge">93d</span></td>
+                    <td><span class="source-badge dm">Pain</span></td>
+                    <td>—</td>
+                    <td><a class="ninjo-link" href="https://app.ninjo.ai/studio/cmej6xudg000eoekka64cbmoi/messages/019b6899-092a-7292-95c6-340aa3ea09cc/contact-info" target="_blank">Abrir →</a></td>
+                </tr>
+                <tr>
+                    <td>25</td>
+                    <td><strong>Dario Rodriguez</strong><br><span class="username">@daro.nahuel</span></td>
+                    <td>17 Mar</td>
+                    <td>07 Abr <span class="purchase-yes">COMPRÓ</span></td>
+                    <td><span class="days-badge">21d</span></td>
+                    <td><span class="source-badge dm">Programa</span></td>
+                    <td>—</td>
+                    <td><a class="ninjo-link" href="https://app.ninjo.ai/studio/cmej6xudg000eoekka64cbmoi/messages/019cfbf1-4b2b-775c-b972-93ffe2e4d3d2/contact-info" target="_blank">Abrir →</a></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Promedio de conversión -->
+        <div style="background: linear-gradient(135deg, #00d9ff11, #00d9ff05); border: 1px solid #00d9ff44; border-radius: 12px; padding: 20px; margin-top: 20px; display: flex; justify-content: space-around; text-align: center;">
+            <div>
+                <div style="font-size: 36px; font-weight: 700; color: #00d9ff;">25</div>
+                <div style="color: #888; font-size: 12px;">Compradores Totales</div>
+            </div>
+            <div>
+                <div style="font-size: 36px; font-weight: 700; color: #6bcb77;">14</div>
+                <div style="color: #888; font-size: 12px;">Con DM en Ninjō</div>
+            </div>
+            <div>
+                <div style="font-size: 36px; font-weight: 700; color: #ffd93d;">56%</div>
+                <div style="color: #888; font-size: 12px;">Atribución Ninjō</div>
+            </div>
+            <div style="border-left: 2px solid #333; padding-left: 30px;">
+                <div style="font-size: 36px; font-weight: 700; color: #00d9ff;">49d</div>
+                <div style="color: #888; font-size: 12px;">Promedio de Conversión</div>
+                <div style="color: #555; font-size: 10px; margin-top: 4px;">Min: 2d · Mediana: 21d · Max: 414d</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🚀 Acciones para Escalar</h2>
+        <div class="insight-grid">
+            <div class="insight-card">
+                <h3>1. Escalar AD Hernia</h3>
+                <p>80% de leads de ads vienen del AD de Hernia. El keyword "HERNIA" atrae leads con alta urgencia.</p>
+                <div class="action">→ Aumentar presupuesto en AD 120233758870610013</div>
+            </div>
+            <div class="insight-card">
+                <h3>2. Más Stories de Pelvis</h3>
+                <p>Las stories de "Pelvis" trajeron 4 leads. El contenido sobre ciática resuena.</p>
+                <div class="action">→ Crear 2-3 stories semanales sobre pelvis/ciática</div>
+            </div>
+            <div class="insight-card">
+                <h3>3. Posts de Anatomía Funcionan</h3>
+                <p>7 leads llegaron por posts de zonas específicas (romboides, escapulas, aquiles).</p>
+                <div class="action">→ Hacer más Reels sobre anatomía específica</div>
+            </div>
+            <div class="insight-card">
+                <h3>4. Ciclos de Compra Largos</h3>
+                <p>Algunos leads tardaron 100+ días en comprar (ej: benli85.cd, Ileana). El nurturing importa.</p>
+                <div class="action">→ Mantener follow-ups activos por 3+ meses</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Performance Section -->
+    <div class="section" style="margin-top: 60px; padding-top: 40px; border-top: 2px solid #00d9ff;">
+        <h2>📈 Content Performance — Últimos 60 Días</h2>
+
+        <!-- Content Metrics -->
+        <div class="summary-cards" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 30px;">
+            <div class="card highlight">
+                <div class="number">52</div>
+                <div class="label">Posts Analizados</div>
+            </div>
+            <div class="card" style="background: linear-gradient(135deg, #ff6b6b22, #ff6b6b11); border-color: #ff6b6b44;">
+                <div class="number" style="color: #ff6b6b;">82.9K</div>
+                <div class="label">Engagement Total</div>
+            </div>
+            <div class="card compro">
+                <div class="number">19.9K</div>
+                <div class="label">Leads por Keyword</div>
+            </div>
+            <div class="card">
+                <div class="number">1,594</div>
+                <div class="label">Engagement Promedio</div>
+            </div>
+        </div>
+
+        <!-- Top Performing Content -->
+        <h3 style="color: #ffd93d; font-size: 14px; margin-bottom: 15px;">🏆 Top 5 Reels — Recommended for Ads</h3>
+        <table class="content-table" style="margin-bottom: 30px;">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Fecha</th>
+                    <th>Tema</th>
+                    <th style="text-align: right;">❤️ Likes</th>
+                    <th style="text-align: right;">💬 Comments</th>
+                    <th style="text-align: right;">Total</th>
+                    <th>Link</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="background: linear-gradient(90deg, #ffd93d11, transparent);">
+                    <td><span style="color: #ffd93d; font-weight: 700;">1</span></td>
+                    <td>21 Feb</td>
+                    <td><strong>Manguito Rotador + Escapula Alada</strong></td>
+                    <td style="text-align: right; color: #ff6b6b;">8,095</td>
+                    <td style="text-align: right; color: #4d96ff;">4,293</td>
+                    <td style="text-align: right;"><span style="background: #ffd93d; color: #000; padding: 2px 8px; border-radius: 10px; font-weight: 700;">12,388</span></td>
+                    <td><a class="content-link" href="https://www.instagram.com/p/DVBSka8jsEk/" target="_blank">Ver →</a></td>
+                </tr>
+                <tr>
+                    <td><span style="color: #aaa; font-weight: 700;">2</span></td>
+                    <td>09 Feb</td>
+                    <td><strong>Genu Recurvatum (Rodillas Banana)</strong></td>
+                    <td style="text-align: right; color: #ff6b6b;">9,179</td>
+                    <td style="text-align: right; color: #4d96ff;">2,675</td>
+                    <td style="text-align: right;"><span class="days-badge">11,854</span></td>
+                    <td><a class="content-link" href="https://www.instagram.com/p/DUibU2-DuyP/" target="_blank">Ver →</a></td>
+                </tr>
+                <tr>
+                    <td><span style="color: #aaa; font-weight: 700;">3</span></td>
+                    <td>19 Feb</td>
+                    <td><strong>Condromalacia / Dolor de Rodilla</strong></td>
+                    <td style="text-align: right; color: #ff6b6b;">4,520</td>
+                    <td style="text-align: right; color: #4d96ff;">4,302</td>
+                    <td style="text-align: right;"><span class="days-badge">8,822</span></td>
+                    <td><a class="content-link" href="https://www.instagram.com/p/DU8lCVjDlUG/" target="_blank">Ver →</a></td>
+                </tr>
+                <tr>
+                    <td><span style="color: #aaa; font-weight: 700;">4</span></td>
+                    <td>24 Feb</td>
+                    <td><strong>Cabeza Adelantada + Dolor Cervical</strong></td>
+                    <td style="text-align: right; color: #ff6b6b;">4,810</td>
+                    <td style="text-align: right; color: #4d96ff;">1,660</td>
+                    <td style="text-align: right;"><span class="days-badge">6,470</span></td>
+                    <td><a class="content-link" href="https://www.instagram.com/p/DVJPUljDlD9/" target="_blank">Ver →</a></td>
+                </tr>
+                <tr>
+                    <td><span style="color: #aaa; font-weight: 700;">5</span></td>
+                    <td>14 Feb</td>
+                    <td><strong>Por qué no deberías estirar</strong></td>
+                    <td style="text-align: right; color: #ff6b6b;">3,849</td>
+                    <td style="text-align: right; color: #4d96ff;">1,790</td>
+                    <td style="text-align: right;"><span class="days-badge">5,639</span></td>
+                    <td><a class="content-link" href="https://www.instagram.com/p/DUvRjO-jkHk/" target="_blank">Ver →</a></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Keyword Performance -->
+        <h3 style="color: #6bcb77; font-size: 14px; margin-bottom: 15px;">📊 Keyword Performance — Leads por CTA</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div>
+                <div style="margin-bottom: 12px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                        <span>CARTILAGO</span>
+                        <span style="color: #6bcb77; font-weight: 700;">2,983 <span style="color: #888; font-weight: 400;">(15%)</span></span>
+                    </div>
+                    <div style="background: #222; border-radius: 4px; height: 8px;">
+                        <div style="background: linear-gradient(90deg, #6bcb77, #4d96ff); width: 100%; height: 100%; border-radius: 4px;"></div>
+                    </div>
+                </div>
+                <div style="margin-bottom: 12px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                        <span>TALON</span>
+                        <span style="color: #6bcb77; font-weight: 700;">2,502 <span style="color: #888; font-weight: 400;">(13%)</span></span>
+                    </div>
+                    <div style="background: #222; border-radius: 4px; height: 8px;">
+                        <div style="background: linear-gradient(90deg, #6bcb77, #4d96ff); width: 84%; height: 100%; border-radius: 4px;"></div>
+                    </div>
+                </div>
+                <div style="margin-bottom: 12px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                        <span>ESCAPULAS</span>
+                        <span style="color: #6bcb77; font-weight: 700;">2,372 <span style="color: #888; font-weight: 400;">(12%)</span></span>
+                    </div>
+                    <div style="background: #222; border-radius: 4px; height: 8px;">
+                        <div style="background: linear-gradient(90deg, #6bcb77, #4d96ff); width: 80%; height: 100%; border-radius: 4px;"></div>
+                    </div>
+                </div>
+                <div style="margin-bottom: 12px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                        <span>CADERA</span>
+                        <span style="color: #6bcb77; font-weight: 700;">2,317 <span style="color: #888; font-weight: 400;">(12%)</span></span>
+                    </div>
+                    <div style="background: #222; border-radius: 4px; height: 8px;">
+                        <div style="background: linear-gradient(90deg, #6bcb77, #4d96ff); width: 78%; height: 100%; border-radius: 4px;"></div>
+                    </div>
+                </div>
+                <div style="margin-bottom: 12px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                        <span>IMPACTO</span>
+                        <span style="color: #6bcb77; font-weight: 700;">1,942 <span style="color: #888; font-weight: 400;">(10%)</span></span>
+                    </div>
+                    <div style="background: #222; border-radius: 4px; height: 8px;">
+                        <div style="background: linear-gradient(90deg, #6bcb77, #4d96ff); width: 65%; height: 100%; border-radius: 4px;"></div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div style="margin-bottom: 12px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                        <span>POSTURA</span>
+                        <span style="color: #6bcb77; font-weight: 700;">1,808 <span style="color: #888; font-weight: 400;">(9%)</span></span>
+                    </div>
+                    <div style="background: #222; border-radius: 4px; height: 8px;">
+                        <div style="background: linear-gradient(90deg, #6bcb77, #4d96ff); width: 61%; height: 100%; border-radius: 4px;"></div>
+                    </div>
+                </div>
+                <div style="margin-bottom: 12px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                        <span>HERNIA</span>
+                        <span style="color: #6bcb77; font-weight: 700;">1,802 <span style="color: #888; font-weight: 400;">(9%)</span></span>
+                    </div>
+                    <div style="background: #222; border-radius: 4px; height: 8px;">
+                        <div style="background: linear-gradient(90deg, #6bcb77, #4d96ff); width: 60%; height: 100%; border-radius: 4px;"></div>
+                    </div>
+                </div>
+                <div style="margin-bottom: 12px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                        <span>MANGO</span>
+                        <span style="color: #6bcb77; font-weight: 700;">1,439 <span style="color: #888; font-weight: 400;">(7%)</span></span>
+                    </div>
+                    <div style="background: #222; border-radius: 4px; height: 8px;">
+                        <div style="background: linear-gradient(90deg, #6bcb77, #4d96ff); width: 48%; height: 100%; border-radius: 4px;"></div>
+                    </div>
+                </div>
+                <div style="margin-bottom: 12px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                        <span>BANANA</span>
+                        <span style="color: #6bcb77; font-weight: 700;">1,381 <span style="color: #888; font-weight: 400;">(7%)</span></span>
+                    </div>
+                    <div style="background: #222; border-radius: 4px; height: 8px;">
+                        <div style="background: linear-gradient(90deg, #6bcb77, #4d96ff); width: 46%; height: 100%; border-radius: 4px;"></div>
+                    </div>
+                </div>
+                <div style="margin-bottom: 12px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                        <span>ROMBOIDES</span>
+                        <span style="color: #6bcb77; font-weight: 700;">1,326 <span style="color: #888; font-weight: 400;">(7%)</span></span>
+                    </div>
+                    <div style="background: #222; border-radius: 4px; height: 8px;">
+                        <div style="background: linear-gradient(90deg, #6bcb77, #4d96ff); width: 44%; height: 100%; border-radius: 4px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ad Strategy Recommendations -->
+        <div class="insight-box" style="margin-top: 30px; border-left-color: #ffd93d;">
+            <strong style="color: #ffd93d;">💡 Ad Strategy Recommendations</strong>
+            <div style="margin-top: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <p style="color: #fff; margin-bottom: 8px;"><strong>🎯 Primary Ad — The Viral Reel</strong></p>
+                    <p style="color: #aaa; font-size: 12px;">El reel de "Manguito Rotador" (12.4K engagement) es el candidato ideal para escalar. Alta retención + comentarios = señal de compra.</p>
+                </div>
+                <div>
+                    <p style="color: #fff; margin-bottom: 8px;"><strong>📈 Budget Allocation</strong></p>
+                    <p style="color: #aaa; font-size: 12px;">
+                        40% → CARTILAGO/TALON (leads altos)<br>
+                        35% → ESCAPULAS/CADERA (engagement)<br>
+                        25% → Testing nuevos keywords
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Best Performers Section -->
+    <div class="section" style="margin-top: 60px; padding-top: 40px; border-top: 2px solid #ffd93d;">
+        <h2>🔥 Best Performers — Top 10 Reels para Ads</h2>
+
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+            <!-- #1 VIRAL -->
+            <div style="background: linear-gradient(145deg, #12121a, #0d0d14); border: 1px solid #ffd93d; border-radius: 12px; padding: 20px; box-shadow: 0 0 20px rgba(255, 217, 61, 0.1);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span style="font-size: 24px; font-weight: 700; color: #ffd93d;">#1</span>
+                        <span style="background: linear-gradient(135deg, #ff6b35, #f7c41f); color: #000; font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 20px;">🔥 VIRAL</span>
+                        <span style="color: #888; font-size: 12px;">21 Feb 2026</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <span style="color: #ff6b6b;">❤️ 8,095</span>
+                        <span style="color: #4d96ff;">💬 4,293</span>
+                        <span style="background: #ffd93d; color: #000; padding: 4px 12px; border-radius: 20px; font-weight: 700;">12,388</span>
+                    </div>
+                </div>
+                <div style="background: #222; border-radius: 8px; height: 32px; margin-bottom: 12px;">
+                    <div style="background: linear-gradient(90deg, #0066aa, #00d4ff); width: 100%; height: 100%; border-radius: 8px;"></div>
+                </div>
+                <p style="color: #fff; font-size: 14px; margin-bottom: 8px;"><strong>MANGUITO ROTADOR Y ESCAPULA ALADA</strong></p>
+                <p style="color: #888; font-size: 12px;">¿Llevás meses haciendo el típico ejercicio con banda elástica y no mejora?</p>
+                <a href="https://www.instagram.com/p/DVBSka8jsEk/" target="_blank" style="color: #00d9ff; font-size: 12px; text-decoration: none;">Ver en Instagram →</a>
+            </div>
+
+            <!-- #2 -->
+            <div style="background: linear-gradient(145deg, #12121a, #0d0d14); border: 1px solid #1a1a2e; border-radius: 12px; padding: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span style="font-size: 24px; font-weight: 700; color: #00d9ff;">#2</span>
+                        <span style="background: linear-gradient(135deg, #ff6b35, #f7c41f); color: #000; font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 20px;">🔥 VIRAL</span>
+                        <span style="color: #888; font-size: 12px;">09 Feb 2026</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <span style="color: #ff6b6b;">❤️ 9,179</span>
+                        <span style="color: #4d96ff;">💬 2,675</span>
+                        <span style="background: #00d9ff22; color: #00d9ff; padding: 4px 12px; border-radius: 20px; font-weight: 700;">11,854</span>
+                    </div>
+                </div>
+                <div style="background: #222; border-radius: 8px; height: 32px; margin-bottom: 12px;">
+                    <div style="background: linear-gradient(90deg, #0066aa, #00d4ff); width: 96%; height: 100%; border-radius: 8px;"></div>
+                </div>
+                <p style="color: #fff; font-size: 14px; margin-bottom: 8px;"><strong>GENU RECURVATUM (Hiperextensión de rodillas)</strong></p>
+                <p style="color: #888; font-size: 12px;">¿Tus piernas tienen forma de BANANA? Este ejercicio te puede ayudar.</p>
+                <a href="https://www.instagram.com/p/DUibU2-DuyP/" target="_blank" style="color: #00d9ff; font-size: 12px; text-decoration: none;">Ver en Instagram →</a>
+            </div>
+
+            <!-- #3 -->
+            <div style="background: linear-gradient(145deg, #12121a, #0d0d14); border: 1px solid #1a1a2e; border-radius: 12px; padding: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span style="font-size: 24px; font-weight: 700; color: #00d9ff;">#3</span>
+                        <span style="color: #888; font-size: 12px;">19 Feb 2026</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <span style="color: #ff6b6b;">❤️ 4,520</span>
+                        <span style="color: #4d96ff;">💬 4,302</span>
+                        <span style="background: #00d9ff22; color: #00d9ff; padding: 4px 12px; border-radius: 20px; font-weight: 700;">8,822</span>
+                    </div>
+                </div>
+                <div style="background: #222; border-radius: 8px; height: 32px; margin-bottom: 12px;">
+                    <div style="background: linear-gradient(90deg, #0066aa, #00d4ff); width: 71%; height: 100%; border-radius: 8px;"></div>
+                </div>
+                <p style="color: #fff; font-size: 14px; margin-bottom: 8px;"><strong>CONDROMALACIA, SÍNDROME FEMOROPATELAR Y DOLOR DE RODILLA</strong></p>
+                <p style="color: #888; font-size: 12px;">¿Tu resonancia dice "Condromalacia"? No te preocupes, tiene solución.</p>
+                <a href="https://www.instagram.com/p/DU8lCVjDlUG/" target="_blank" style="color: #00d9ff; font-size: 12px; text-decoration: none;">Ver en Instagram →</a>
+            </div>
+
+            <!-- #4 -->
+            <div style="background: linear-gradient(145deg, #12121a, #0d0d14); border: 1px solid #1a1a2e; border-radius: 12px; padding: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span style="font-size: 24px; font-weight: 700; color: #00d9ff;">#4</span>
+                        <span style="color: #888; font-size: 12px;">24 Feb 2026</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <span style="color: #ff6b6b;">❤️ 4,810</span>
+                        <span style="color: #4d96ff;">💬 1,660</span>
+                        <span style="background: #00d9ff22; color: #00d9ff; padding: 4px 12px; border-radius: 20px; font-weight: 700;">6,470</span>
+                    </div>
+                </div>
+                <div style="background: #222; border-radius: 8px; height: 32px; margin-bottom: 12px;">
+                    <div style="background: linear-gradient(90deg, #0066aa, #00d4ff); width: 52%; height: 100%; border-radius: 8px;"></div>
+                </div>
+                <p style="color: #fff; font-size: 14px; margin-bottom: 8px;"><strong>CABEZA ADELANTADA Y DOLOR CERVICAL</strong></p>
+                <p style="color: #888; font-size: 12px;">¿Te duele el cuello y te mandaron a hacer el típico ejercicio de "retracción cervical"?</p>
+                <a href="https://www.instagram.com/p/DVJPUljDlD9/" target="_blank" style="color: #00d9ff; font-size: 12px; text-decoration: none;">Ver en Instagram →</a>
+            </div>
+
+            <!-- #5 -->
+            <div style="background: linear-gradient(145deg, #12121a, #0d0d14); border: 1px solid #1a1a2e; border-radius: 12px; padding: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span style="font-size: 24px; font-weight: 700; color: #00d9ff;">#5</span>
+                        <span style="color: #888; font-size: 12px;">14 Feb 2026</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <span style="color: #ff6b6b;">❤️ 3,849</span>
+                        <span style="color: #4d96ff;">💬 1,790</span>
+                        <span style="background: #00d9ff22; color: #00d9ff; padding: 4px 12px; border-radius: 20px; font-weight: 700;">5,639</span>
+                    </div>
+                </div>
+                <div style="background: #222; border-radius: 8px; height: 32px; margin-bottom: 12px;">
+                    <div style="background: linear-gradient(90deg, #0066aa, #00d4ff); width: 46%; height: 100%; border-radius: 8px;"></div>
+                </div>
+                <p style="color: #fff; font-size: 14px; margin-bottom: 8px;"><strong>¿POR QUÉ NO DEBERÍAS ESTIRAR?</strong></p>
+                <p style="color: #888; font-size: 12px;">¿Seguís estirando para "prevenir" lesiones? Quizás no sea la mejor idea.</p>
+                <a href="https://www.instagram.com/p/DUvRjO-jkHk/" target="_blank" style="color: #00d9ff; font-size: 12px; text-decoration: none;">Ver en Instagram →</a>
+            </div>
+
+            <!-- #6 -->
+            <div style="background: linear-gradient(145deg, #12121a, #0d0d14); border: 1px solid #1a1a2e; border-radius: 12px; padding: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span style="font-size: 24px; font-weight: 700; color: #00d9ff;">#6</span>
+                        <span style="color: #888; font-size: 12px;">02 Mar 2026</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <span style="color: #ff6b6b;">❤️ 3,403</span>
+                        <span style="color: #4d96ff;">💬 1,075</span>
+                        <span style="background: #00d9ff22; color: #00d9ff; padding: 4px 12px; border-radius: 20px; font-weight: 700;">4,478</span>
+                    </div>
+                </div>
+                <div style="background: #222; border-radius: 8px; height: 32px; margin-bottom: 12px;">
+                    <div style="background: linear-gradient(90deg, #0066aa, #00d4ff); width: 36%; height: 100%; border-radius: 8px;"></div>
+                </div>
+                <p style="color: #fff; font-size: 14px; margin-bottom: 8px;"><strong>¿CÓMO HACER PLANCHAS CORRECTAMENTE?</strong></p>
+                <p style="color: #888; font-size: 12px;">¿Hacés planchas y te duele todo menos el abdomen?</p>
+                <a href="https://www.instagram.com/p/DVYzx_EDt9v/" target="_blank" style="color: #00d9ff; font-size: 12px; text-decoration: none;">Ver en Instagram →</a>
+            </div>
+
+            <!-- #7 -->
+            <div style="background: linear-gradient(145deg, #12121a, #0d0d14); border: 1px solid #1a1a2e; border-radius: 12px; padding: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span style="font-size: 24px; font-weight: 700; color: #00d9ff;">#7</span>
+                        <span style="color: #888; font-size: 12px;">10 Mar 2026</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <span style="color: #ff6b6b;">❤️ 2,850</span>
+                        <span style="color: #4d96ff;">💬 1,522</span>
+                        <span style="background: #00d9ff22; color: #00d9ff; padding: 4px 12px; border-radius: 20px; font-weight: 700;">4,372</span>
+                    </div>
+                </div>
+                <div style="background: #222; border-radius: 8px; height: 32px; margin-bottom: 12px;">
+                    <div style="background: linear-gradient(90deg, #0066aa, #00d4ff); width: 35%; height: 100%; border-radius: 8px;"></div>
+                </div>
+                <p style="color: #fff; font-size: 14px; margin-bottom: 8px;"><strong>TODOS TENEMOS ESCOLIOSIS</strong></p>
+                <p style="color: #888; font-size: 12px;">¿Te duele siempre el mismo lado del cuerpo o vivís lesionándote?</p>
+                <a href="https://www.instagram.com/p/DVtfNfrjt2I/" target="_blank" style="color: #00d9ff; font-size: 12px; text-decoration: none;">Ver en Instagram →</a>
+            </div>
+
+            <!-- #8 -->
+            <div style="background: linear-gradient(145deg, #12121a, #0d0d14); border: 1px solid #1a1a2e; border-radius: 12px; padding: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span style="font-size: 24px; font-weight: 700; color: #00d9ff;">#8</span>
+                        <span style="color: #888; font-size: 12px;">12 Mar 2026</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <span style="color: #ff6b6b;">❤️ 2,163</span>
+                        <span style="color: #4d96ff;">💬 1,760</span>
+                        <span style="background: #00d9ff22; color: #00d9ff; padding: 4px 12px; border-radius: 20px; font-weight: 700;">3,923</span>
+                    </div>
+                </div>
+                <div style="background: #222; border-radius: 8px; height: 32px; margin-bottom: 12px;">
+                    <div style="background: linear-gradient(90deg, #0066aa, #00d4ff); width: 32%; height: 100%; border-radius: 8px;"></div>
+                </div>
+                <p style="color: #fff; font-size: 14px; margin-bottom: 8px;"><strong>¿TU MANGUITO ROTADOR NO MEJORA?</strong></p>
+                <p style="color: #888; font-size: 12px;">Si te diagnosticaron una lesión en el manguito rotador y no mejora...</p>
+                <a href="https://www.instagram.com/p/DVy6c6pDnrS/" target="_blank" style="color: #00d9ff; font-size: 12px; text-decoration: none;">Ver en Instagram →</a>
+            </div>
+
+            <!-- #9 -->
+            <div style="background: linear-gradient(145deg, #12121a, #0d0d14); border: 1px solid #1a1a2e; border-radius: 12px; padding: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span style="font-size: 24px; font-weight: 700; color: #00d9ff;">#9</span>
+                        <span style="color: #888; font-size: 12px;">14 Mar 2026</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <span style="color: #ff6b6b;">❤️ 3,170</span>
+                        <span style="color: #4d96ff;">💬 576</span>
+                        <span style="background: #00d9ff22; color: #00d9ff; padding: 4px 12px; border-radius: 20px; font-weight: 700;">3,746</span>
+                    </div>
+                </div>
+                <div style="background: #222; border-radius: 8px; height: 32px; margin-bottom: 12px;">
+                    <div style="background: linear-gradient(90deg, #0066aa, #00d4ff); width: 30%; height: 100%; border-radius: 8px;"></div>
+                </div>
+                <p style="color: #fff; font-size: 14px; margin-bottom: 8px;"><strong>TENDÓN DE AQUILES</strong></p>
+                <p style="color: #888; font-size: 12px;">¿Por qué la NBA sufrió una "epidemia" de roturas del Tendón de Aquiles?</p>
+                <a href="https://www.instagram.com/p/DV3Zm51jpfl/" target="_blank" style="color: #00d9ff; font-size: 12px; text-decoration: none;">Ver en Instagram →</a>
+            </div>
+
+            <!-- #10 -->
+            <div style="background: linear-gradient(145deg, #12121a, #0d0d14); border: 1px solid #1a1a2e; border-radius: 12px; padding: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span style="font-size: 24px; font-weight: 700; color: #00d9ff;">#10</span>
+                        <span style="color: #888; font-size: 12px;">05 Mar 2026</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <span style="color: #ff6b6b;">❤️ 1,872</span>
+                        <span style="color: #4d96ff;">💬 1,079</span>
+                        <span style="background: #00d9ff22; color: #00d9ff; padding: 4px 12px; border-radius: 20px; font-weight: 700;">2,951</span>
+                    </div>
+                </div>
+                <div style="background: #222; border-radius: 8px; height: 32px; margin-bottom: 12px;">
+                    <div style="background: linear-gradient(90deg, #0066aa, #00d4ff); width: 24%; height: 100%; border-radius: 8px;"></div>
+                </div>
+                <p style="color: #fff; font-size: 14px; margin-bottom: 8px;"><strong>CIÁTICO Y LUMBALGIA</strong></p>
+                <p style="color: #888; font-size: 12px;">¿Sentís un "corrientazo" que te baja desde la cintura hasta el pie?</p>
+                <a href="https://www.instagram.com/p/DVg-EsHDkuu/" target="_blank" style="color: #00d9ff; font-size: 12px; text-decoration: none;">Ver en Instagram →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="brand">NINJO.AI</div>
+        <p style="margin-top: 8px;">Dashboard generado por Ninjo Cortex — Abril 2026</p>
+    </div>
+</body>
+</html>
